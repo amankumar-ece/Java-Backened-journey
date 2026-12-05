@@ -1,5 +1,11 @@
 package com.kodewala.set;
-
+/*
+ * Contract Between Hashing and Equal:
+     contract 1 :  If two Objects are equal then hash code must be same.
+     
+     contract 2 : If two Objects return same hash code, object may or may not be equal
+      
+ */
 class person {
 	
 	private String name;
