@@ -1,5 +1,9 @@
 package com.kodewala.set;
-
+/*
+ * Contract of Hashing and equal :
+ * 
+ * 
+ */
 import java.util.HashSet;
 import java.util.Set;
 
