@@ -229,13 +229,14 @@ public class EcommerceApplication {
 			            break;
 
 			        case 2:
-			            // Search submenu goes here
+			            // Search subMenu goes here
 			        	
 			        	System.out.println("======SEARCH PRODUCT=======");
 			        	System.out.println("1. Search by Product ID");
 			        	System.out.println("2. Search by Category");
 			        	System.out.println("3. Search by Brand");
-			        	System.out.println("4. Back to customer menu ");
+			        	System.out.println("4. Search by Product Name");
+			        	System.out.println("5. Back to customer menu ");
 			        	
 			        	System.out.print("Enter your choice: ");
 			        	int searchChoice = scanner.nextInt();
@@ -300,12 +301,21 @@ public class EcommerceApplication {
 			        		List<Product> brandProducts = productService.searchProductByBrand(searchBrand);
 			        		
 			        		if(brandProducts.isEmpty()) {
-			        			System.out.println();
-			        	
+			        			System.out.println("No Products Found for This Brand.");
 			        		}
-			        		// Return to customer Menu
-			        		System.out.println("Back To Menu");
-			        		
+			        		else {
+			        			System.out.println("Products Found!");
+			        			
+			        			for (Product p : brandProducts) {
+			        				System.out.println("Product ID:"+ p.getProductId());
+			        				System.out.println("Product Name:"+ p.getProductName());
+			        				System.out.println("Category:"+p.getCategory());
+			        				System.out.println("Price:"+ p.getPrice());
+			        				System.out.println("Brand:"+ p.getBrand());
+			        				System.out.println(".....................");
+			        			}
+			        		}
+			        	
 			        		break;
 			        		
 			        	default :
@@ -315,16 +325,36 @@ public class EcommerceApplication {
 			        	break;
 			    
 
-			        case 3:
-			            // Add product to cart
-			            break;
-
 			        case 4:
-			            // View cart
+			        	System.out.println("Enter Product Name");
+			        	scanner.nextLine();
+			        	
+			        	String searchName = scanner.nextLine();
+			        	
+			        	List<Product> productName = productService.searchProductByName(searchName);
+			        	
+			        	if(productName.isEmpty()) {
+			        		
+			        		System.out.println("Product name Not Found");
+			        	}
+			        	else{
+			        		System.out.println("Product Name Found!");
+			        		
+			        		for(Product n : productName) {
+			        			System.out.println("Product ID:"+ n.getProductId());
+			        			System.out.println("Product Name:"+ n.getProductName());
+			        			System.out.println("Category:"+ n.getCategory());
+			        			System.out.println("price:"+n.getPrice());
+			        			System.out.println("Brand:"+ n.getBrand());
+			        			System.out.println("......................");
+			        			
+			        		}
+			        	}
+			            
 			            break;
 
 			        case 5:
-			            // Remove product from cart
+			        	System.out.println("Returning to Customer Menu");
 			            break;
 
 			        case 6:

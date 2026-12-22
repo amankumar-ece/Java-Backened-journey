@@ -11,6 +11,7 @@ public class Driver {
 	public static void main(String[] args) {
 		
 		// Storage
+		
 		List<String > list = new ArrayList<String>();
 		
 		list.add("BLR");
@@ -28,6 +29,7 @@ public class Driver {
 		}
 		
 		// Java 8 onwards --> Stream API
+		
 		Stream<String> stream = list.stream();
 		
 		// Transformed all the element to lower case

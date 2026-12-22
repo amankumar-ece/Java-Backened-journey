@@ -8,8 +8,25 @@ import java.util.Map;
 import com.kodewala.ecommerce.model.Product;
 
 public class ProductService {
-
+	
     private Map<Integer, Product> products = new HashMap<Integer, Product>();
+
+	
+	public List<Product> searchProductByName(String productName) {
+		
+		ArrayList<Product> matchingProducts = new ArrayList<Product>();
+		
+		for(Product p : products.values()) {
+			
+			if(p.getProductName().equalsIgnoreCase(productName)) {
+				
+				matchingProducts.add(p);
+			}
+		}
+		return matchingProducts;
+	}
+
+ //   private Map<Integer, Product> products = new HashMap<Integer, Product>();
     
     // Search products based on the category provided by the User
     
